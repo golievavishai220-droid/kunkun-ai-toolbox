@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kunkun 的 AI 工具箱 · 内容管理</title>
+<title>Kunkun 的 AI 工具箱 · 内容管理后台</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;background:#F6F7FB;color:#1F2937;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;font-size:16px;line-height:1.6;padding:24px 16px 60px}
@@ -13,90 +13,285 @@
   .card{background:#fff;border:1px solid #E4E7F0;border-radius:14px;padding:18px 20px;margin-bottom:18px;box-shadow:0 6px 20px rgba(31,41,55,.05)}
   h2{font-size:17px;margin:0 0 12px}
   label{display:block;font-size:14px;color:#667085;margin:12px 0 4px}
-  input,textarea{width:100%;padding:10px 12px;border:1px solid #D5D9E3;border-radius:9px;font:inherit;font-size:15px}
-  textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;min-height:180px}
+  input,textarea,select{width:100%;padding:10px 12px;border:1px solid #D5D9E3;border-radius:9px;font:inherit;font-size:15px;background:#fff}
+  textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;min-height:160px}
   button{cursor:pointer;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-size:15px;background:#0F766E;color:#fff;margin-top:14px}
   button.ghost{background:#fff;color:#0F766E;border:1px solid #0F766E}
-  button.danger{background:#fff;color:#B42318;border:1px solid #FECDCA;padding:4px 10px;font-size:13px;margin:0}
+  button.small{padding:4px 10px;font-size:13px;margin:0 0 0 6px}
+  button.danger{background:#fff;color:#B42318;border:1px solid #FECDCA;padding:4px 10px;font-size:13px;margin:0 0 0 6px}
+  button:disabled{background:#D0D5DD;cursor:not-allowed}
   .item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #EEF0F5}
   .item:first-of-type{border-top:0}
   .item b{display:block}
   .item small{color:#667085;word-break:break-all}
   .item .sp{flex:1;min-width:0}
-  .steps{margin:0;padding-left:20px}
-  .steps li{margin:6px 0}
   .note{background:#FFFAEB;border:1px solid #FEDF89;border-radius:9px;padding:10px 14px;font-size:14px;margin:0 0 18px}
   .ok{color:#067647;font-size:14px;margin-top:10px}
   a{color:#0F766E}
   .row{display:flex;gap:10px;flex-wrap:wrap}
   .row>div{flex:1;min-width:140px}
+  .tabs{display:flex;gap:8px;margin-bottom:18px}
+  .tabs button{margin:0;background:#fff;color:#1F2937;border:1px solid #D5D9E3}
+  .tabs button.on{background:#0F766E;color:#fff;border-color:#0F766E}
+  .check{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:15px}
+  .check input{width:auto}
+  .hidden{display:none}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Kunkun 的 AI 工具箱 · 内容管理</h1>
-  <p class="sub">这里是网站的“后台”。网站是静态页面，没有账号密码登录的后台，内容存在你的 GitHub 仓库里，你是仓库所有者，改文件就是改网站。</p>
+  <h1>Kunkun 的 AI 工具箱 · 内容管理后台</h1>
+  <p class="sub">这里是网站的全部内容后台。网站是静态页面，没有账号密码登录的后台，内容存在你的 GitHub 仓库里，你是仓库所有者，改文件就是改网站。工具和文章都存在两个数据文件里：<b>tools.json</b>（工具）和 <b>articles.json</b>（公众号文章）。</p>
 
-  <div class="note">使用方法：下面填新文章 → 点“生成新的 articles.json” → 点“复制全部内容” → 点“去 GitHub 粘贴保存”打开文件编辑页，全选替换成复制的内容 → 点页面下方的 <b>Commit changes</b> 保存。等几分钟，网站上的“办公教程”就自动更新了。</div>
+  <div class="note">使用方法：下面改好内容 → 点“生成新的数据文件” → 点“复制全部内容” → 点“去 GitHub 粘贴保存”打开对应文件的编辑页，全选替换成复制的内容 → 点页面下方的 <b>Commit changes</b> 保存。等几分钟，网站就自动更新了（GitHub 有缓存，刚保存可能还显示旧的，过一会儿就好）。</div>
 
-  <div class="card">
-    <h2>当前文章（<span id="count">加载中…</span>）</h2>
-    <div id="list"><p style="color:#667085">正在读取 articles.json…</p></div>
+  <div class="tabs">
+    <button type="button" id="tabTools" class="on">工具管理</button>
+    <button type="button" id="tabArticles">文章管理</button>
   </div>
 
-  <div class="card">
-    <h2>添加一篇新文章</h2>
-    <label>文章标题 *</label>
-    <input id="fTitle" placeholder="例如：用 DeepSeek 整理会议记录，10 分钟出纪要">
-    <label>文章链接 *（公众号文章的正式链接，mp.weixin.qq.com/s/…）</label>
-    <input id="fUrl" placeholder="https://mp.weixin.qq.com/s/……">
-    <label>一句话简介（可选，不填就显示发表日期）</label>
-    <input id="fDesc" placeholder="例如：开完会 10 分钟，纪要自动整理好。">
-    <div class="row">
-      <div>
-        <label>发表日期</label>
-        <input id="fDate" type="date">
-      </div>
+  <!-- ============ 工具管理 ============ -->
+  <div id="panelTools">
+    <div class="card">
+      <h2>当前工具（<span id="toolCount">加载中…</span>）</h2>
+      <div id="toolList"><p style="color:#667085">正在读取 tools.json…</p></div>
     </div>
-    <button id="btnAdd" type="button">生成新的 articles.json</button>
-    <span class="ok" id="msg"></span>
+
+    <div class="card">
+      <h2 id="toolFormTitle">添加一个新工具</h2>
+      <label>工具名称 *（不能和已有的重名）</label>
+      <input id="tName" placeholder="例如：WPS AI">
+      <div class="row">
+        <div>
+          <label>分类 *</label>
+          <select id="tCat">
+            <option value="assistant">AI 通用助手</option>
+            <option value="writing">AI 写作与文档</option>
+            <option value="ppt">AI PPT 制作</option>
+            <option value="sheet">AI 表格与数据分析</option>
+            <option value="image">AI 图片与设计</option>
+            <option value="video">AI 视频与剪辑</option>
+            <option value="meeting">AI 会议与语音记录</option>
+            <option value="search">AI 搜索与资料查询</option>
+            <option value="code">AI 编程与自动化</option>
+            <option value="translate">AI 翻译与语言</option>
+          </select>
+        </div>
+        <div>
+          <label>官网链接 *</label>
+          <input id="tUrl" placeholder="https://……">
+        </div>
+      </div>
+      <label>一句话介绍 *（告诉用户这个工具能干什么）</label>
+      <input id="tDesc" placeholder="例如：在办公软件中辅助写作、润色和总结">
+      <label>标签（用中文逗号隔开，最多 2-3 个，可不填）</label>
+      <input id="tTags" placeholder="例如：润色，总结">
+      <label>搜索关键词（用空格隔开，用户搜这些词能找到它，可不填）</label>
+      <input id="tKw" placeholder="例如：word 文档 办公软件">
+      <label class="check"><input type="checkbox" id="tOverseas"> 海外工具（需要特殊网络环境才打得开）</label>
+      <button id="btnSaveTool" type="button">保存工具并生成新的 tools.json</button>
+      <button id="btnCancelEdit" type="button" class="ghost hidden">取消编辑</button>
+      <span class="ok" id="toolMsg"></span>
+    </div>
+
+    <div class="card">
+      <h2>更新后的 tools.json（复制这里）</h2>
+      <textarea id="toolOut" readonly placeholder="点“保存工具并生成新的 tools.json”后，这里会显示完整内容。"></textarea>
+      <button id="btnCopyTool" type="button">复制全部内容</button>
+      <a href="https://github.com/golievavishai220-droid/kunkun-ai-toolbox/edit/main/tools.json" target="_blank" rel="noopener"><button type="button" class="ghost">去 GitHub 粘贴保存 →</button></a>
+      <p style="font-size:14px;color:#667085;margin:14px 0 0">提示：删掉的工具会自动从场景和今日精选里消失，不会出错。网站地址：<a href="https://raw.githack.com/golievavishai220-droid/kunkun-ai-toolbox/main/index.html" target="_blank" rel="noopener">打开网站</a> · 仓库地址：<a href="https://github.com/golievavishai220-droid/kunkun-ai-toolbox" target="_blank" rel="noopener">GitHub 仓库</a></p>
+    </div>
   </div>
 
-  <div class="card">
-    <h2>更新后的 articles.json（复制这里）</h2>
-    <textarea id="out" readonly placeholder="点“生成新的 articles.json”后，这里会显示完整内容。"></textarea>
-    <button id="btnCopy" type="button">复制全部内容</button>
-    <a href="https://github.com/golievavishai220-droid/kunkun-ai-toolbox/edit/main/articles.json" target="_blank" rel="noopener"><button type="button" class="ghost">去 GitHub 粘贴保存 →</button></a>
-    <p style="font-size:14px;color:#667085;margin:14px 0 0">保存后等几分钟再打开网站看。GitHub 有缓存，刚保存可能还显示旧的，过一会儿就好了。网站地址：<a href="https://raw.githack.com/golievavishai220-droid/kunkun-ai-toolbox/main/index.html" target="_blank" rel="noopener">打开网站</a> · 仓库地址：<a href="https://github.com/golievavishai220-droid/kunkun-ai-toolbox" target="_blank" rel="noopener">GitHub 仓库</a></p>
+  <!-- ============ 文章管理 ============ -->
+  <div id="panelArticles" class="hidden">
+    <div class="card">
+      <h2>当前文章（<span id="artCount">加载中…</span>）</h2>
+      <div id="artList"><p style="color:#667085">正在读取 articles.json…</p></div>
+    </div>
+
+    <div class="card">
+      <h2>添加一篇新文章</h2>
+      <label>文章标题 *</label>
+      <input id="fTitle" placeholder="例如：用 DeepSeek 整理会议记录，10 分钟出纪要">
+      <label>文章链接 *（公众号文章的正式链接，mp.weixin.qq.com/s/…）</label>
+      <input id="fUrl" placeholder="https://mp.weixin.qq.com/s/……">
+      <label>一句话简介（可选，不填就显示发表日期）</label>
+      <input id="fDesc" placeholder="例如：开完会 10 分钟，纪要自动整理好。">
+      <div class="row">
+        <div>
+          <label>发表日期</label>
+          <input id="fDate" type="date">
+        </div>
+      </div>
+      <button id="btnAddArt" type="button">生成新的 articles.json</button>
+      <span class="ok" id="artMsg"></span>
+    </div>
+
+    <div class="card">
+      <h2>更新后的 articles.json（复制这里）</h2>
+      <textarea id="artOut" readonly placeholder="点“生成新的 articles.json”后，这里会显示完整内容。"></textarea>
+      <button id="btnCopyArt" type="button">复制全部内容</button>
+      <a href="https://github.com/golievavishai220-droid/kunkun-ai-toolbox/edit/main/articles.json" target="_blank" rel="noopener"><button type="button" class="ghost">去 GitHub 粘贴保存 →</button></a>
+      <p style="font-size:14px;color:#667085;margin:14px 0 0">公众号文章每天 12:30 和 17:00 会自动同步到网站，不用每次手动加；这里是给你想自己加文章、删文章时用的。网站地址：<a href="https://raw.githack.com/golievavishai220-droid/kunkun-ai-toolbox/main/index.html" target="_blank" rel="noopener">打开网站</a></p>
+    </div>
   </div>
 </div>
 
 <script>
-var articles = null;
-var listEl = document.getElementById("list");
-var countEl = document.getElementById("count");
-var outEl = document.getElementById("out");
-var msgEl = document.getElementById("msg");
-var dateEl = document.getElementById("fDate");
-dateEl.value = new Date().toISOString().slice(0,10);
-
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function copyText(el, msgEl, msg){
+  if(!el.value){ msgEl.textContent = "请先生成内容。"; return; }
+  el.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(el.value).then(function(){ msgEl.textContent = msg; });
+  } else {
+    document.execCommand("copy");
+    msgEl.textContent = msg;
+  }
+}
 
-function render(){
-  countEl.textContent = "共 " + articles.length + " 篇";
-  if(!articles.length){ listEl.innerHTML = "<p style='color:#667085'>还没有文章，先添加一篇。</p>"; return; }
-  listEl.innerHTML = articles.map(function(a,i){
+/* ---- tabs ---- */
+var tabTools = document.getElementById("tabTools");
+var tabArticles = document.getElementById("tabArticles");
+tabTools.addEventListener("click", function(){
+  tabTools.classList.add("on"); tabArticles.classList.remove("on");
+  document.getElementById("panelTools").classList.remove("hidden");
+  document.getElementById("panelArticles").classList.add("hidden");
+});
+tabArticles.addEventListener("click", function(){
+  tabArticles.classList.add("on"); tabTools.classList.remove("on");
+  document.getElementById("panelArticles").classList.remove("hidden");
+  document.getElementById("panelTools").classList.add("hidden");
+});
+
+/* ---- 工具管理 ---- */
+var CATS = {assistant:"AI 通用助手",writing:"AI 写作与文档",ppt:"AI PPT 制作",sheet:"AI 表格与数据分析",image:"AI 图片与设计",video:"AI 视频与剪辑",meeting:"AI 会议与语音记录",search:"AI 搜索与资料查询",code:"AI 编程与自动化",translate:"AI 翻译与语言"};
+var tools = null;
+var editingTool = -1;
+var toolListEl = document.getElementById("toolList");
+var toolCountEl = document.getElementById("toolCount");
+var toolOutEl = document.getElementById("toolOut");
+var toolMsgEl = document.getElementById("toolMsg");
+
+function renderTools(){
+  toolCountEl.textContent = "共 " + tools.length + " 款";
+  if(!tools.length){ toolListEl.innerHTML = "<p style='color:#667085'>还没有工具，先添加一个。</p>"; return; }
+  toolListEl.innerHTML = tools.map(function(t,i){
+    return '<div class="item"><div class="sp"><b>' + esc(t.name) + '</b><small>' + esc(CATS[t.cat]||t.cat) + (t.overseas ? " · 海外" : "") + ' · ' + esc(t.url) + '</small><br><small>' + esc(t.desc) + '</small></div><button type="button" class="small ghost" data-edit="' + i + '">编辑</button><button type="button" class="danger" data-del="' + i + '">删除</button></div>';
+  }).join("");
+  var eb = toolListEl.querySelectorAll("[data-edit]");
+  for(var k=0;k<eb.length;k++){
+    eb[k].addEventListener("click", function(){
+      var i = parseInt(this.getAttribute("data-edit"),10);
+      var t = tools[i];
+      editingTool = i;
+      document.getElementById("tName").value = t.name;
+      document.getElementById("tCat").value = t.cat;
+      document.getElementById("tUrl").value = t.url;
+      document.getElementById("tDesc").value = t.desc;
+      document.getElementById("tTags").value = (t.tags||[]).join("，");
+      document.getElementById("tKw").value = t.kw || "";
+      document.getElementById("tOverseas").checked = !!t.overseas;
+      document.getElementById("toolFormTitle").textContent = "编辑工具：《" + t.name + "》";
+      document.getElementById("btnCancelEdit").classList.remove("hidden");
+      toolMsgEl.textContent = "";
+      window.scrollTo({top: document.getElementById("toolFormTitle").offsetTop - 20, behavior:"smooth"});
+    });
+  }
+  var db = toolListEl.querySelectorAll("[data-del]");
+  for(var j=0;j<db.length;j++){
+    db[j].addEventListener("click", function(){
+      var i = parseInt(this.getAttribute("data-del"),10);
+      if(confirm("确定要删除「" + tools[i].name + "」吗？删除后点“保存工具并生成新的 tools.json”并去 GitHub 保存才生效。")){
+        tools.splice(i,1);
+        if(editingTool === i) resetToolForm();
+        renderTools();
+        toolOutEl.value = JSON.stringify(tools, null, 2);
+        toolMsgEl.textContent = "已删除，记得复制下面内容去 GitHub 保存。";
+      }
+    });
+  }
+}
+
+function resetToolForm(){
+  editingTool = -1;
+  document.getElementById("tName").value = "";
+  document.getElementById("tCat").value = "assistant";
+  document.getElementById("tUrl").value = "";
+  document.getElementById("tDesc").value = "";
+  document.getElementById("tTags").value = "";
+  document.getElementById("tKw").value = "";
+  document.getElementById("tOverseas").checked = false;
+  document.getElementById("toolFormTitle").textContent = "添加一个新工具";
+  document.getElementById("btnCancelEdit").classList.add("hidden");
+}
+document.getElementById("btnCancelEdit").addEventListener("click", function(){ resetToolForm(); toolMsgEl.textContent = ""; });
+
+document.getElementById("btnSaveTool").addEventListener("click", function(){
+  if(!tools){ toolMsgEl.textContent = "请先等工具列表加载成功。"; return; }
+  var name = document.getElementById("tName").value.trim();
+  var cat = document.getElementById("tCat").value;
+  var url = document.getElementById("tUrl").value.trim();
+  var desc = document.getElementById("tDesc").value.trim();
+  var tags = document.getElementById("tTags").value.split(/[,，]/).map(function(s){return s.trim();}).filter(function(s){return s;});
+  var kw = document.getElementById("tKw").value.trim();
+  var overseas = document.getElementById("tOverseas").checked;
+  if(!name || !url || !desc){ toolMsgEl.textContent = "名称、官网链接、一句话介绍都要填。"; return; }
+  if(url.indexOf("http://") !== 0 && url.indexOf("https://") !== 0){ toolMsgEl.textContent = "官网链接要以 http:// 或 https:// 开头。"; return; }
+  for(var i=0;i<tools.length;i++){
+    if(tools[i].name === name && i !== editingTool){ toolMsgEl.textContent = "已经有同名工具了，换个名字或去编辑已有的。"; return; }
+  }
+  var obj = {name:name, cat:cat, desc:desc, url:url, tags:tags, kw:kw, overseas:overseas};
+  if(editingTool >= 0){
+    tools[editingTool] = obj;
+    toolMsgEl.textContent = "已保存修改！复制下面内容，去 GitHub 粘贴保存即可。";
+  } else {
+    tools.push(obj);
+    toolMsgEl.textContent = "已添加！复制下面内容，去 GitHub 粘贴保存即可。";
+  }
+  resetToolForm();
+  renderTools();
+  toolOutEl.value = JSON.stringify(tools, null, 2);
+});
+
+document.getElementById("btnCopyTool").addEventListener("click", function(){
+  copyText(toolOutEl, toolMsgEl, "已复制，去 GitHub 粘贴保存吧。");
+});
+
+fetch("tools.json?v=" + Date.now()).then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); }).then(function(data){
+  tools = Array.isArray(data) ? data : [];
+  renderTools();
+}).catch(function(){
+  tools = null;
+  toolCountEl.textContent = "读取失败";
+  toolListEl.innerHTML = "<p style='color:#B42318'>没读到 tools.json，请先确认网站已更新到最新版（刚保存过文件的话等几分钟再刷新本页）。为防止覆盖丢失数据，工具管理已暂停。</p>";
+  document.getElementById("btnSaveTool").disabled = true;
+});
+
+/* ---- 文章管理 ---- */
+var articles = null;
+var artListEl = document.getElementById("artList");
+var artCountEl = document.getElementById("artCount");
+var artOutEl = document.getElementById("artOut");
+var artMsgEl = document.getElementById("artMsg");
+document.getElementById("fDate").value = new Date().toISOString().slice(0,10);
+
+function renderArticles(){
+  artCountEl.textContent = "共 " + articles.length + " 篇";
+  if(!articles.length){ artListEl.innerHTML = "<p style='color:#667085'>还没有文章，先添加一篇。</p>"; return; }
+  artListEl.innerHTML = articles.map(function(a,i){
     return '<div class="item"><div class="sp"><b>' + esc(a.title) + '</b><small>' + esc(a.date||"") + ' · ' + esc(a.url) + '</small></div><button type="button" class="danger" data-i="' + i + '">删除</button></div>';
   }).join("");
-  var btns = listEl.querySelectorAll("button.danger");
+  var btns = artListEl.querySelectorAll("button.danger");
   for(var k=0;k<btns.length;k++){
     btns[k].addEventListener("click", function(){
       var i = parseInt(this.getAttribute("data-i"),10);
       if(confirm("确定要删除《" + articles[i].title + "》吗？删除后点“生成新的 articles.json”并去 GitHub 保存才生效。")){
         articles.splice(i,1);
-        render();
-        outEl.value = JSON.stringify(articles, null, 2);
-        msgEl.textContent = "已删除，记得复制下面内容去 GitHub 保存。";
+        renderArticles();
+        artOutEl.value = JSON.stringify(articles, null, 2);
+        artMsgEl.textContent = "已删除，记得复制下面内容去 GitHub 保存。";
       }
     });
   }
@@ -104,43 +299,36 @@ function render(){
 
 fetch("articles.json?v=" + Date.now()).then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); }).then(function(data){
   articles = Array.isArray(data) ? data : [];
-  render();
+  renderArticles();
 }).catch(function(){
   articles = null;
-  countEl.textContent = "读取失败";
-  listEl.innerHTML = "<p style='color:#B42318'>没读到 articles.json，请先确认网站已更新到最新版（刚保存过文件的话等几分钟再刷新本页）。为防止覆盖丢失数据，添加功能已暂停。</p>";
-  document.getElementById("btnAdd").disabled = true;
+  artCountEl.textContent = "读取失败";
+  artListEl.innerHTML = "<p style='color:#B42318'>没读到 articles.json，请先确认网站已更新到最新版（刚保存过文件的话等几分钟再刷新本页）。为防止覆盖丢失数据，文章管理已暂停。</p>";
+  document.getElementById("btnAddArt").disabled = true;
 });
 
-document.getElementById("btnAdd").addEventListener("click", function(){
-  if(!articles){ msgEl.textContent = "请先等文章列表加载成功。"; return; }
+document.getElementById("btnAddArt").addEventListener("click", function(){
+  if(!articles){ artMsgEl.textContent = "请先等文章列表加载成功。"; return; }
   var title = document.getElementById("fTitle").value.trim();
   var url = document.getElementById("fUrl").value.trim();
   var desc = document.getElementById("fDesc").value.trim();
-  var date = dateEl.value || new Date().toISOString().slice(0,10);
-  if(!title || !url){ msgEl.textContent = "标题和链接都要填。"; return; }
+  var date = document.getElementById("fDate").value || new Date().toISOString().slice(0,10);
+  if(!title || !url){ artMsgEl.textContent = "标题和链接都要填。"; return; }
   if(url.indexOf("mp.weixin.qq.com") === -1 && !confirm("链接看起来不是公众号文章链接（不含 mp.weixin.qq.com），确定要用这个链接吗？")) return;
   for(var i=0;i<articles.length;i++){
-    if(articles[i].url === url){ msgEl.textContent = "这篇文章已经在列表里了，不用重复添加。"; return; }
+    if(articles[i].url === url){ artMsgEl.textContent = "这篇文章已经在列表里了，不用重复添加。"; return; }
   }
   articles.unshift({title:title, url:url, desc:desc, date:date});
-  render();
-  outEl.value = JSON.stringify(articles, null, 2);
-  msgEl.textContent = "已生成！复制下面内容，去 GitHub 粘贴保存即可。";
+  renderArticles();
+  artOutEl.value = JSON.stringify(articles, null, 2);
+  artMsgEl.textContent = "已生成！复制下面内容，去 GitHub 粘贴保存即可。";
   document.getElementById("fTitle").value = "";
   document.getElementById("fUrl").value = "";
   document.getElementById("fDesc").value = "";
 });
 
-document.getElementById("btnCopy").addEventListener("click", function(){
-  if(!outEl.value){ msgEl.textContent = "请先点“生成新的 articles.json”。"; return; }
-  outEl.select();
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(outEl.value).then(function(){ msgEl.textContent = "已复制，去 GitHub 粘贴保存吧。"; });
-  } else {
-    document.execCommand("copy");
-    msgEl.textContent = "已复制，去 GitHub 粘贴保存吧。";
-  }
+document.getElementById("btnCopyArt").addEventListener("click", function(){
+  copyText(artOutEl, artMsgEl, "已复制，去 GitHub 粘贴保存吧。");
 });
 </script>
 </body>

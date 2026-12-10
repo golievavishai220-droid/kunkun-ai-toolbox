@@ -1,0 +1,459 @@
+[
+  {
+    "name": "DeepSeek",
+    "cat": "assistant",
+    "desc": "逻辑推理、文字处理、工作问题解答",
+    "url": "https://deepseek.com",
+    "tags": [
+      "推理",
+      "写作"
+    ],
+    "kw": "周报 总结 汇报 文案 问答",
+    "overseas": false
+  },
+  {
+    "name": "豆包",
+    "cat": "assistant",
+    "desc": "操作简单，适合日常办公和内容创作",
+    "url": "https://doubao.com",
+    "tags": [
+      "日常办公",
+      "创作"
+    ],
+    "kw": "聊天 文案 办公",
+    "overseas": false
+  },
+  {
+    "name": "千问",
+    "cat": "assistant",
+    "desc": "阿里旗下综合 AI 助手，支持多种办公任务",
+    "url": "https://qianwen.com",
+    "tags": [
+      "综合助手"
+    ],
+    "kw": "阿里 通义 办公 问答",
+    "overseas": false
+  },
+  {
+    "name": "ChatGPT",
+    "cat": "assistant",
+    "desc": "综合能力丰富的 AI 助手",
+    "url": "https://chatgpt.com",
+    "tags": [
+      "综合助手"
+    ],
+    "kw": "openai 聊天 写作 编程",
+    "overseas": true
+  },
+  {
+    "name": "Kimi",
+    "cat": "writing",
+    "desc": "长文档阅读、材料整理和写作",
+    "url": "https://kimi.com",
+    "tags": [
+      "长文档",
+      "材料整理"
+    ],
+    "kw": "读文件 总结 论文 合同",
+    "overseas": false
+  },
+  {
+    "name": "WPS AI",
+    "cat": "writing",
+    "desc": "在办公软件中辅助写作、润色和总结",
+    "url": "https://ai.wps.cn",
+    "tags": [
+      "润色",
+      "总结"
+    ],
+    "kw": "word 文档 办公软件",
+    "overseas": false
+  },
+  {
+    "name": "腾讯元宝",
+    "cat": "writing",
+    "desc": "辅助文案创作、资料阅读和信息整理",
+    "url": "https://yuanbao.tencent.com",
+    "tags": [
+      "文案",
+      "资料整理"
+    ],
+    "kw": "腾讯 写作 阅读",
+    "overseas": false
+  },
+  {
+    "name": "秘塔写作猫",
+    "cat": "writing",
+    "desc": "中文文章润色、纠错及改写",
+    "url": "https://xiezuocat.com",
+    "tags": [
+      "润色",
+      "纠错"
+    ],
+    "kw": "改写 错别字 文章",
+    "overseas": false
+  },
+  {
+    "name": "AiPPT",
+    "cat": "ppt",
+    "desc": "输入主题或文档，快速生成 PPT",
+    "url": "https://aippt.cn",
+    "tags": [
+      "一键生成"
+    ],
+    "kw": "汇报 演示 幻灯片",
+    "overseas": false
+  },
+  {
+    "name": "讯飞智文",
+    "cat": "ppt",
+    "desc": "根据文字材料生成演示文稿",
+    "url": "https://zhiwen.xfyun.cn",
+    "tags": [
+      "文稿生成"
+    ],
+    "kw": "讯飞 汇报 演示",
+    "overseas": false
+  },
+  {
+    "name": "iSlide",
+    "cat": "ppt",
+    "desc": "PPT 智能设计、排版及美化",
+    "url": "https://www.islide.cc",
+    "tags": [
+      "排版美化"
+    ],
+    "kw": "模板 设计 幻灯片",
+    "overseas": false
+  },
+  {
+    "name": "Gamma",
+    "cat": "ppt",
+    "desc": "快速生成现代风格演示文稿",
+    "url": "https://gamma.app",
+    "tags": [
+      "现代风格"
+    ],
+    "kw": "汇报 演示 幻灯片",
+    "overseas": true
+  },
+  {
+    "name": "ChatExcel",
+    "cat": "sheet",
+    "desc": "通过自然语言处理 Excel 表格",
+    "url": "https://chatexcel.com",
+    "tags": [
+      "自然语言",
+      "表格处理"
+    ],
+    "kw": "excel 公式 数据 清理",
+    "overseas": false
+  },
+  {
+    "name": "飞书多维表格",
+    "cat": "sheet",
+    "desc": "数据管理、AI 字段处理和自动化工作流",
+    "url": "https://feishu.cn/product/base",
+    "tags": [
+      "数据管理",
+      "自动化"
+    ],
+    "kw": "表格 数据库 工作流",
+    "overseas": false
+  },
+  {
+    "name": "腾讯文档",
+    "cat": "sheet",
+    "desc": "在线表格协作及智能办公",
+    "url": "https://docs.qq.com",
+    "tags": [
+      "在线协作"
+    ],
+    "kw": "excel 表格 共享 文档",
+    "overseas": false
+  },
+  {
+    "name": "Microsoft 365 Copilot",
+    "cat": "sheet",
+    "desc": "辅助公式编写、数据分析和图表制作（受版本及订阅限制）",
+    "url": "https://www.microsoft.com/en-us/microsoft-365/copilot",
+    "tags": [
+      "公式",
+      "图表"
+    ],
+    "kw": "excel 微软 office 数据分析",
+    "overseas": false
+  },
+  {
+    "name": "即梦 AI",
+    "cat": "image",
+    "desc": "根据中文描述生成图片和创意素材",
+    "url": "https://jimeng.jianying.com",
+    "tags": [
+      "AI 生图"
+    ],
+    "kw": "海报 绘画 素材 剪映",
+    "overseas": false
+  },
+  {
+    "name": "通义万相",
+    "cat": "image",
+    "desc": "AI 绘画及视觉内容生成",
+    "url": "https://tongyi.aliyun.com/wanxiang/",
+    "tags": [
+      "AI 绘画"
+    ],
+    "kw": "海报 生图 阿里",
+    "overseas": false
+  },
+  {
+    "name": "稿定设计",
+    "cat": "image",
+    "desc": "海报设计、AI 生图和图片编辑",
+    "url": "https://gaoding.com",
+    "tags": [
+      "海报",
+      "图片编辑"
+    ],
+    "kw": "宣传图 修图 设计",
+    "overseas": false
+  },
+  {
+    "name": "Canva 可画",
+    "cat": "image",
+    "desc": "零设计基础也能制作海报和宣传素材",
+    "url": "https://canva.cn",
+    "tags": [
+      "零基础",
+      "宣传素材"
+    ],
+    "kw": "海报 模板 设计",
+    "overseas": false
+  },
+  {
+    "name": "可灵 AI",
+    "cat": "video",
+    "desc": "根据文字或图片生成 AI 视频",
+    "url": "https://klingai.com",
+    "tags": [
+      "文生视频"
+    ],
+    "kw": "短视频 生成 快手",
+    "overseas": false
+  },
+  {
+    "name": "剪映",
+    "cat": "video",
+    "desc": "智能字幕、视频剪辑及 AI 创作",
+    "url": "https://jianying.com",
+    "tags": [
+      "剪辑",
+      "智能字幕"
+    ],
+    "kw": "短视频 抖音 字幕",
+    "overseas": false
+  },
+  {
+    "name": "海螺 AI",
+    "cat": "video",
+    "desc": "根据文字或图片生成视频素材",
+    "url": "https://hailuoai.com",
+    "tags": [
+      "视频素材"
+    ],
+    "kw": "短视频 生成",
+    "overseas": false
+  },
+  {
+    "name": "Runway",
+    "cat": "video",
+    "desc": "专业 AI 视频生成和编辑",
+    "url": "https://runwayml.com",
+    "tags": [
+      "专业视频"
+    ],
+    "kw": "短视频 生成 编辑",
+    "overseas": true
+  },
+  {
+    "name": "飞书妙记",
+    "cat": "meeting",
+    "desc": "音视频转录、会议内容整理",
+    "url": "https://www.feishu.cn/product/minutes",
+    "tags": [
+      "转录",
+      "会议整理"
+    ],
+    "kw": "会议纪要 录音 转文字",
+    "overseas": false
+  },
+  {
+    "name": "通义听悟",
+    "cat": "meeting",
+    "desc": "录音转文字、音视频总结",
+    "url": "https://tingwu.aliyun.com",
+    "tags": [
+      "录音转文字"
+    ],
+    "kw": "会议纪要 总结 阿里",
+    "overseas": false
+  },
+  {
+    "name": "讯飞听见",
+    "cat": "meeting",
+    "desc": "语音识别、录音转写和字幕制作",
+    "url": "https://iflyrec.com",
+    "tags": [
+      "语音识别",
+      "字幕"
+    ],
+    "kw": "会议纪要 录音 转文字",
+    "overseas": false
+  },
+  {
+    "name": "腾讯会议",
+    "cat": "meeting",
+    "desc": "会议协作、AI 摘要和纪要整理",
+    "url": "https://meeting.tencent.com",
+    "tags": [
+      "会议协作",
+      "AI 摘要"
+    ],
+    "kw": "会议纪要 开会 腾讯",
+    "overseas": false
+  },
+  {
+    "name": "秘塔 AI 搜索",
+    "cat": "search",
+    "desc": "提供带有来源的 AI 搜索结果",
+    "url": "https://metaso.cn",
+    "tags": [
+      "带来源"
+    ],
+    "kw": "查资料 搜索 研究",
+    "overseas": false
+  },
+  {
+    "name": "夸克",
+    "cat": "search",
+    "desc": "AI 搜索、资料查询和文档处理",
+    "url": "https://quark.cn",
+    "tags": [
+      "资料查询"
+    ],
+    "kw": "查资料 搜索 文档",
+    "overseas": false
+  },
+  {
+    "name": "纳米 AI",
+    "cat": "search",
+    "desc": "AI 搜索与内容整理",
+    "url": "https://n.cn",
+    "tags": [
+      "内容整理"
+    ],
+    "kw": "查资料 搜索",
+    "overseas": false
+  },
+  {
+    "name": "Perplexity",
+    "cat": "search",
+    "desc": "带参考来源的 AI 搜索助手",
+    "url": "https://perplexity.ai",
+    "tags": [
+      "带来源"
+    ],
+    "kw": "查资料 搜索 研究",
+    "overseas": true
+  },
+  {
+    "name": "TRAE",
+    "cat": "code",
+    "desc": "通过自然语言辅助编写代码和开发网站",
+    "url": "https://trae.cn",
+    "tags": [
+      "写代码",
+      "做网站"
+    ],
+    "kw": "编程 开发 字节",
+    "overseas": false
+  },
+  {
+    "name": "通义灵码",
+    "cat": "code",
+    "desc": "AI 代码生成、解释和问题排查",
+    "url": "https://tongyi.aliyun.com/lingma",
+    "tags": [
+      "代码生成"
+    ],
+    "kw": "编程 阿里 排查",
+    "overseas": false
+  },
+  {
+    "name": "扣子 Coze",
+    "cat": "code",
+    "desc": "低代码搭建 AI 助手和自动化工作流",
+    "url": "https://coze.cn",
+    "tags": [
+      "低代码",
+      "工作流"
+    ],
+    "kw": "智能体 自动化 机器人",
+    "overseas": false
+  },
+  {
+    "name": "Cursor",
+    "cat": "code",
+    "desc": "AI 编程编辑器，辅助开发和修改代码",
+    "url": "https://cursor.com",
+    "tags": [
+      "编程编辑器"
+    ],
+    "kw": "写代码 开发",
+    "overseas": true
+  },
+  {
+    "name": "沉浸式翻译",
+    "cat": "translate",
+    "desc": "网页、PDF 和视频字幕双语翻译",
+    "url": "https://immersivetranslate.com",
+    "tags": [
+      "双语对照"
+    ],
+    "kw": "英文 网页 pdf 字幕",
+    "overseas": false
+  },
+  {
+    "name": "DeepL",
+    "cat": "translate",
+    "desc": "文本及文档翻译",
+    "url": "https://deepl.com",
+    "tags": [
+      "文档翻译"
+    ],
+    "kw": "英文 翻译",
+    "overseas": true
+  },
+  {
+    "name": "有道翻译",
+    "cat": "translate",
+    "desc": "多语言翻译及英文写作辅助",
+    "url": "https://fanyi.youdao.com",
+    "tags": [
+      "多语言"
+    ],
+    "kw": "英文 翻译 写作",
+    "overseas": false
+  },
+  {
+    "name": "彩云小译",
+    "cat": "translate",
+    "desc": "网页翻译、双语阅读和文本翻译",
+    "url": "https://fanyi.caiyunapp.com",
+    "tags": [
+      "双语阅读"
+    ],
+    "kw": "英文 网页 翻译",
+    "overseas": false
+  }
+]
