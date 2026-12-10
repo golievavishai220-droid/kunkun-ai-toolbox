@@ -315,7 +315,7 @@ footer b{color:var(--ink)}
       <h2 id="tutTitle">办公教程</h2>
       <p>公众号「Kunkun的AI工具箱」已发表的实操文章</p>
     </div>
-    <div class="tutorials">
+    <div class="tutorials" id="tutorialsList">
       <a class="tut" href="https://mp.weixin.qq.com/s/Jz0vCBQswYxTxhE5cmxFwA" target="_blank" rel="noopener">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></span>
         <span>
@@ -592,6 +592,22 @@ resetAll.addEventListener("click",reset);
 document.getElementById("emptyReset").addEventListener("click",reset);
 
 render();
+
+/* 办公教程：从 articles.json 动态加载公众号文章（新文章发表后只需更新该文件，网站自动显示） */
+(function(){
+  var list = document.getElementById("tutorialsList");
+  if(!list) return;
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  var icon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';
+  fetch("articles.json?v=" + Date.now()).then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); }).then(function(items){
+    if(!items || !items.length) return;
+    items.sort(function(a,b){ return String(b.date||"").localeCompare(String(a.date||"")); });
+    list.innerHTML = items.map(function(a){
+      var desc = a.desc ? esc(a.desc) : (a.date ? esc(a.date) + " 发表" : "");
+      return '<a class="tut" href="' + esc(a.url) + '" target="_blank" rel="noopener"><span class="ic">' + icon + '</span><span><b>' + esc(a.title) + '</b><span>' + desc + '</span><span class="go">阅读文章 →</span></span></a>';
+    }).join("");
+  }).catch(function(){ /* 读取失败时保留页面里写死的两篇 */ });
+})();
 </script>
 </body>
 </html>
